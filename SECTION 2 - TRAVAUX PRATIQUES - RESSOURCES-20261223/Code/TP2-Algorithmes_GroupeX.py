@@ -2,7 +2,7 @@
 """
 Created on Wed Feb 13 19:38:53 2019
 
-@author: 
+@author: El-Hadi MEDEGHRI
 """
 
 
@@ -20,8 +20,11 @@ Created on Wed Feb 13 19:38:53 2019
 
 
 
-CODE
-
+#CODE
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import dask.dataframe as dd
 
 
 
@@ -33,7 +36,7 @@ CODE
 ### Q1.1 - Indiquer le dossier et le fichier cible
 
 
-CODE
+path_data="SECTION 2 - TRAVAUX PRATIQUES - RESSOURCES-20261223/Data/"
 
 
 
@@ -43,12 +46,12 @@ CODE
 
 # ---------- Utiliser une librairie usuelle (version de fichier échantillonnée)
 
-CODE
+train_ec=pd.read_csv(str(path_data + "train_echantillon.csv"))
 
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory) (version complète du fichier)
 
-CODE
+train_comp=dd.read_csv(str(path_data + "train.csv"))
 
 
 
@@ -70,11 +73,14 @@ CODE
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+# suppresion des données manquantes
+
+train_ec.dropna(axis=1, inplace=True)
+
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
-CODE
+train_comp_clean = train_comp.dropna()
 
 
 
@@ -84,7 +90,11 @@ CODE
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+col_tude=list(filter(lambda x: x.endswith('tude'), train_ec.columns))
+
+col_tude.append('fare_amount')
+
+train_ec_clean= train_ec.loc[:, col_tude]
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
