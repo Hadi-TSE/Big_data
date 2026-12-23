@@ -20,7 +20,7 @@ Created on Wed Feb 13 19:38:53 2019
 
 
 
-CODE
+#CODE
 
 library(biglm)
 library(bigmemory)
@@ -171,6 +171,8 @@ CODE
 y_scaled <-scale(y)
 
 X_scaled <- scale(X)
+
+train_ec_scaled<-bind_cols(y_scaled, X_scaled)
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
 
@@ -195,7 +197,7 @@ CODE
 # ---------- Utiliser une librairie usuelle
 
 #CODE
-kmeans(X, )
+kmeans_clusters_ec<-kmeans(X, centers = 5, iter.max = 100, algorithm = "Lloyd")
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
@@ -219,7 +221,7 @@ CODE
 
 
 
-REPONSE ECRITE (3 lignes maximum)
+#REPONSE ECRITE (3 lignes maximum)
 
 
 
@@ -231,7 +233,7 @@ REPONSE ECRITE (3 lignes maximum)
 
 
 
-REPONSE ECRITE (3 lignes maximum)
+#REPONSE ECRITE (3 lignes maximum)
 
 
 
@@ -262,9 +264,9 @@ CODE
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+#CODE
 
-ACP_ec<-prcomp(X_scaled)
+ACP_ec <- prcomp(X_scaled)
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
 CODE
@@ -286,7 +288,7 @@ plot(ACP_ec)
        
 
 
-REPONSE ECRITE (3 lignes maximum)
+#REPONSE ECRITE (3 lignes maximum)
 
 
 
@@ -307,7 +309,7 @@ biplot(ACP_ec)
 ### Q4.5 - Comment les variables initiales se situent-elles par rapport aux 2 premières CP? 
 
 
-REPONSE ECRITE (3 lignes maximum)
+#REPONSE ECRITE (3 lignes maximum)
 
 
 
@@ -342,7 +344,7 @@ CODE
 
 ### Q5.2 - Que pouvez-vous dire des résultats du modèle? Quelles variables sont significatives?
 
-
+summary(lm_ec)
 
 REPONSE ECRITE (3 lignes maximum)
 
@@ -356,7 +358,13 @@ REPONSE ECRITE (3 lignes maximum)
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+#CODE
+
+index_train <- sample(1:nrow(train_ec_clean), size=nrow(train_ec_clean)*0.6)
+
+index_valid <- sample(1:nrow(train_ec_clean[-index_train, ]), size = nrow(train_ec_clean[-index_train, ])*0.2)
+
+
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
@@ -515,6 +523,12 @@ REPONSE ECRITE (3 lignes maximum)
 # ---------- Utiliser une librairie usuelle
 
 CODE
+
+
+library(neuralnet)
+
+model_nn<-neuralnet(fare_amount~., data=train_ec_scaled,hidden=c(10,10))
+
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
