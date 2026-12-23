@@ -20,12 +20,13 @@ Created on Wed Feb 13 19:38:53 2019
 
 
 
-#CODE
+
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import dask.dataframe as dd
-
+import seaborn as sns
 
 
 #
@@ -75,7 +76,7 @@ train_comp=dd.read_csv(str(path_data + "train.csv"))
 
 # suppresion des données manquantes
 
-train_ec.dropna(axis=1, inplace=True)
+train_ec.dropna(inplace=True)
 
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
@@ -107,11 +108,11 @@ CODE
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+train_ec_clean.describe()
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
-CODE
+train_comp.describe().compute()
 
 
 # Visualiser les distributions des variables d'entrée et de sortie (histogramme, pairplot)
@@ -119,7 +120,7 @@ CODE
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+sns.pairplot(train_ec_clean)
 
 
 
@@ -133,8 +134,13 @@ CODE
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+y=train_ec_clean['fare_amount']
 
+input_var=train_ec_clean.columns.to_list()
+
+input_var.remove('fare_amount')
+
+X=train_ec_clean[input_var]
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
 
@@ -146,7 +152,9 @@ CODE
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+from sklearn import preprocessing
+X_scaled = preprocessing.scale(X)
+y_scaled = preprocessing.scale(y)
 
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
@@ -172,7 +180,11 @@ CODE
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+from sklearn.cluster import KMeans as KMeans_sk
+
+KM_model=KMeans_sk(n_clusters=5, random_state=1).fit(X_scaled)
+label =KM_model.labels_
+inertie=KM_model.inertia_
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
@@ -239,7 +251,11 @@ CODE
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+from sklearn.decomposition import PCA as PCA_SK
+
+acp_base=PCA_SK(n_components=6)
+
+acp_base_resultat=acp_base.fit(X_scaled)
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
