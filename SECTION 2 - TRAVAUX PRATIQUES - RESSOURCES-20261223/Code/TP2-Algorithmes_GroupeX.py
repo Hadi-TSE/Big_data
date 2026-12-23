@@ -22,6 +22,7 @@ Created on Wed Feb 13 19:38:53 2019
 
 
 
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -253,7 +254,7 @@ CODE
 
 from sklearn.decomposition import PCA as PCA_SK
 
-acp_base=PCA_SK(n_components=6)
+acp_base=PCA_SK(n_components=4)
 
 acp_base_resultat=acp_base.fit(X_scaled)
 
@@ -268,8 +269,7 @@ CODE
 
 # ---------- Utiliser une librairie usuelle
 
-
-CODE
+sns.barplot(acp_base_resultat.explained_variance_)
 
 
 
@@ -291,7 +291,7 @@ REPONSE ECRITE (3 lignes maximum)
 # ---------- Utiliser une librairie usuelle
 
 
-CODE
+
 
 
 
@@ -323,7 +323,11 @@ REPONSE ECRITE (3 lignes maximum)
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+from sklearn import linear_model
+
+regr= linear_model.LinearRegression()
+
+regr.fit(X_scaled, y_scaled)
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
@@ -404,7 +408,9 @@ REPONSE ECRITE (3 lignes maximum)
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+y_binaire=np.zeros(len(y_scaled))
+
+y_binaire[y_scaled>np.median(y_scaled)]=1
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
@@ -416,7 +422,12 @@ CODE
 
 # ---------- Utiliser une librairie usuelle
 
-CODE
+from sklearn.linear_model import LogisticRegression
+
+log_reg=LogisticRegression()
+
+log_reg.fit(X_scaled, y_binaire)
+
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
