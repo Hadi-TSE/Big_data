@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Created on Wed Feb 13 19:38:53 2019
+Created on Dec  23 19:38:53 2026
 
 @author: El-Hadi MEDEGHRI
 """
@@ -189,8 +189,11 @@ inertie=KM_model.inertia_
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
-CODE
+from dask_ml.cluster import KMeans as KMeans_DK
 
+kmeans_dask=KMeans_DK(n_clusters=4)
+
+kmeans_dask.fit_transform(X_scaled)
 
 
 ### Q3.2 - Tracer la figure de l'inertie intraclusters et du R² en fonction du nombre de  clusters
@@ -259,8 +262,14 @@ acp_base=PCA_SK(n_components=4)
 acp_base_resultat=acp_base.fit(X_scaled)
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
+import dask.array as da
+from dask_ml.decomposition import PCA as PCA_DK
 
-CODE
+dX=da.from_array(X_scaled, chunks=X_scaled.shape)
+
+pca_dk=PCA_DK(n_components=4)
+
+pca_dk.fit(dX)
 
 
 ### Q4.2 - Réaliser le diagnostic de variance avec un graphique à barre (barchart)
@@ -331,8 +340,11 @@ regr.fit(X_scaled, y_scaled)
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
-CODE
+from dask_glm.estimators import LinearRegression
 
+lr=LinearRegression()
+
+lr.fit(X_scaled, y_scaled)
 
 ### Q5.2 - Que pouvez-vous dire des résultats du modèle? Quelles variables sont significatives?
 

@@ -559,7 +559,7 @@ CODE
 
 CODE
 
-nnet( )
+
 
 # ---------- Utiliser une librairie 'Big Data' (Dask ou bigmemory)
 
